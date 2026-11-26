@@ -652,8 +652,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 
 /* 3 · timecode — vertical, flush to the right screen edge, in its own reserved gutter */
 :root{--tcw:26px}
-body{padding-right:var(--tcw)}
-@media (min-width:1452px){body{padding-right:0}}
+@media (max-width:1399px){body{padding-right:var(--tcw)}}
+@media (min-width:1400px) and (max-width:1451px){.frame,.hdr__bar,.hz__pin{max-width:calc(100vw - 2 * var(--tcw))}}
 .tc{position:fixed;right:0;top:50%;z-index:58;width:var(--tcw);writing-mode:vertical-rl;
   display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 0;background:#111;
   font-family:var(--f-head);font-size:11px;font-weight:500;letter-spacing:.12em;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none;
@@ -703,6 +703,9 @@ body{padding-right:var(--tcw)}
 /* keep content out of the REC gutter */
 .hz__pin{overflow:hidden}
 @media (max-width:380px){.h-sec{font-size:clamp(30px,10.5vw,40px)}}
+/* hero, header and footer stay full width: the REC gutter only exists between them (REC is hidden there anyway) */
+.hero,.ftr{margin-right:calc(-1 * var(--tcw))}
+@media (min-width:1400px){.hero,.ftr{margin-right:0}}
 </style>
 </head>
 <body>
