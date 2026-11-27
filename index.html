@@ -467,6 +467,10 @@ section,footer{overflow-x:clip}
 .hero__t{position:relative;z-index:96;will-change:transform}
 .hero__t.fly{mix-blend-mode:difference}
 @media (max-width:767px){.hero__ph .ph__tag{top:auto;bottom:14px}}
+/* fix: the hero title only rises above the header while it flies to the logo, never above the open menu */
+.hero__t{z-index:1}
+.hero__t.fly{z-index:96}
+.menu-open .hero__t{visibility:hidden}
 </style>
 </head>
 <body>
